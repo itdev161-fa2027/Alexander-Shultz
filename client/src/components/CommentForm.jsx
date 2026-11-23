@@ -5,10 +5,11 @@ const CommentForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
   // Start with the post's values when editing, or empty fields when creating
   const [formData, setFormData] = useState({
     body: initialData?.body || '',
+    post: initialData?.post || '',
   });
   const [errors, setErrors] = useState({});
 
-  const { body } = formData;
+  const { body, post } = formData;
 
   const onChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -27,6 +28,10 @@ const CommentForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
       newErrors.body = 'Body must be at most 500 characters';
     }
 
+    if (!post.trim()) {
+      newErrors.body = 'Post is required';
+    }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -42,11 +47,22 @@ const CommentForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
   };
 
   return (
-    <div className="post-form">
-      <h2>{mode === 'create' ? 'Create New Post' : 'Edit Post'}</h2>
+    <div className="comment-form">
+      <h2>{mode === 'create' ? 'Create New Comment' : 'Edit Comment'}</h2>
 
       <form onSubmit={handleSubmit}>
         <div className="form-group">
+          <label htmlFor="post">Post</label>
+          <textarea
+            id="post"
+            name="post"
+            value={post}
+            onChange={onChange}
+            placeholder="Write where you comment should be..."
+            rows="1"
+            className={errors.post ? 'input-error' : ''}
+            disabled={loading}
+          />
           <label htmlFor="body">Body</label>
           <textarea
             id="body"
@@ -68,7 +84,7 @@ const CommentForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
                 ? 'Creating...'
                 : 'Saving...'
               : mode === 'create'
-              ? 'Create Post'
+              ? 'Create Comment'
               : 'Save Changes'}
           </button>
           <button

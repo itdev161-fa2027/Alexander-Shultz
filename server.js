@@ -8,6 +8,7 @@ import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
 import auth from './middleware/auth.js';
 import cors from 'cors';
+import Comment from './models/Comment.js';
 //
 dotenv.config();
 const app = express();
@@ -254,5 +255,10 @@ app.delete('/api/posts/:id', auth, async (req, res) => {
         res.status(500).send('Server error');
     }
 });
+//Create a comment
+//Get a posts comments
+//Update comment
+//Delete Comment
+
 //Connection Listener
 app.listen(3000, () => console.log(`Express server running on port 3000`));
