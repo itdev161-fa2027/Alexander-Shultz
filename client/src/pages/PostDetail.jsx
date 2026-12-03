@@ -1,6 +1,6 @@
 import { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { getPostById, deletePost, getCommentsByPostId } from '../services/api';
+import { getPostById, deletePost } from '../services/api';
 import { AuthContext } from '../context/authContext';
 import './PostDetail.css';
 
@@ -11,7 +11,6 @@ const PostDetail = () => {
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [comments, setComments] = useState([]);
 
   useEffect(() => {
     const fetchPost = async () => {
@@ -32,7 +31,6 @@ const PostDetail = () => {
     const fetchComments = async () => {
       try {
         setLoading(true);
-        const data = await getCommentsByPostId(id);
         setComments(data);
         setError(null);
       } catch (err) {
@@ -132,7 +130,9 @@ const PostDetail = () => {
         )}
       </article>
       <div className="comment-list">
-        <p>No posts yet. Check back later!</p>
+        <button onClick={() => navigate('/')} className="comment-button">
+        {'\u2190'} Comments
+        </button>
       </div>
     </div>
   );

@@ -34,6 +34,22 @@ What I will test:
 
 Will we potentially get CSS for the components, or will we have to do that ourselves?
 
+## Milestone 2: Progress
+
+Task status:
+
+1. Create new model - done
+2. Create new packages - done
+3. Update PostDetail and api.js - in progress
+4. Add routes to server.js - done
+5. Potentially add CSS? - done
+6. Test to make sure everything works - in progress
+
+What works now: The model and components
+Changes to the plan: none
+Problems: How to display the comments on postdetail
+Remaining work: Add comment page to PostDetail
+
 ## AI Usage
 
 Tools: none
