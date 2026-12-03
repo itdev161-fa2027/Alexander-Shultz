@@ -1,6 +1,6 @@
 import { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { getPostById, deletePost } from '../services/api';
+import { getPostById, deletePost, getCommentsByPostId } from '../services/api';
 import { AuthContext } from '../context/authContext';
 import './PostDetail.css';
 
@@ -11,6 +11,7 @@ const PostDetail = () => {
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [comments, setComments] = useState([]);
 
   useEffect(() => {
     const fetchPost = async () => {
@@ -28,8 +29,24 @@ const PostDetail = () => {
         setLoading(false);
       }
     };
+    const fetchComments = async () => {
+      try {
+        setLoading(true);
+        const data = await getCommentsByPostId(id);
+        setComments(data);
+        setError(null);
+      } catch (err) {
+        setError(
+          'Failed to load comments. Make sure the backend server is running.',
+        );
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
 
     fetchPost();
+    fetchComments();
   }, [id]);
 
   const formatDate = (dateString) => {
@@ -114,6 +131,9 @@ const PostDetail = () => {
           </div>
         )}
       </article>
+      <div className="comment-list">
+        <p>No posts yet. Check back later!</p>
+      </div>
     </div>
   );
 };

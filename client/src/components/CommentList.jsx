@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import CommentItem from '../components/CommentItem';
 import PostCard from '../components/PostCard';
-import { getComments } from '../services/api';
+import { getCommentsByPostId } from '../services/api';
 import './CommentList.css';
 
 const Home = () => {
