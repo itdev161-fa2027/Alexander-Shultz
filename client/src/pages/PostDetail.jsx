@@ -28,23 +28,8 @@ const PostDetail = () => {
         setLoading(false);
       }
     };
-    const fetchComments = async () => {
-      try {
-        setLoading(true);
-        setComments(data);
-        setError(null);
-      } catch (err) {
-        setError(
-          'Failed to load comments. Make sure the backend server is running.',
-        );
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    };
 
     fetchPost();
-    fetchComments();
   }, [id]);
 
   const formatDate = (dateString) => {
@@ -130,9 +115,7 @@ const PostDetail = () => {
         )}
       </article>
       <div className="comment-list">
-        <button onClick={() => navigate('/')} className="comment-button">
-        {'\u2190'} Comments
-        </button>
+        <CommentList post={id} />
       </div>
     </div>
   );

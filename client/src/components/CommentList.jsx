@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import CommentItem from '../components/CommentItem';
-import PostCard from '../components/PostCard';
 import { getCommentsByPostId } from '../services/api';
 import './CommentList.css';
 
-const Home = () => {
+const CommentList = () => {
+  const { post } = useParams();
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -13,7 +13,7 @@ const Home = () => {
     const fetchPosts = async () => {
       try {
         setLoading(true);
-        const data = await getComments();
+        const data = await getCommentsByPostId(post);
         setPosts(data);
         setError(null);
       } catch (err) {
@@ -30,7 +30,7 @@ const Home = () => {
   }, []);
 
   if (loading) {
-    return <div className="container loading">Loading posts...</div>;
+    return <div className="container loading">Loading comments...</div>;
   }
 
   if (error) {
@@ -45,14 +45,14 @@ const Home = () => {
             Create New Comment
         </Link>
       </div>
-      {posts.length === 0 ? (
+      {comments.length === 0 ? (
         <div className="no-comments">
           <p>No comments yet. Check back later!</p>
         </div>
       ) : (
         <div className="comments-list">
           {posts.map((comment) => (
-            <CommentItem key={comment._id} comment={comment} />
+            <CommentItem key={comment._id} post={comment.post._id} comment={comment} />
           ))}
         </div>
       )}

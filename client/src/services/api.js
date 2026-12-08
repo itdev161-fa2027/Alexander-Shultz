@@ -69,7 +69,7 @@ export const getPosts = async () => {
 // Get single post by ID
 export const getPostById = async (id) => {
   try {
-    const response = await api.get(`/posts/${id}`);
+    const response = await api.get(`/posts/${id}/comments`);
     return response.data;
   } catch (error) {
     console.error('Error fetching post:', error);
