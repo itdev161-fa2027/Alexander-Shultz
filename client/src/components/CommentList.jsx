@@ -1,20 +1,19 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import CommentItem from '../components/CommentItem';
 import { getCommentsByPostId } from '../services/api';
-import './CommentList.css';
 
-const CommentList = () => {
-  const { post } = useParams();
+const CommentList = ({ postId }) => {
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const fetchPosts = async () => {
+    const fetchComments = async () => {
       try {
         setLoading(true);
-        const data = await getCommentsByPostId(post);
-        setPosts(data);
+        const data = await getCommentsByPostId(postId);
+        setComments(data);
         setError(null);
       } catch (err) {
         setError(
@@ -27,7 +26,7 @@ const CommentList = () => {
     };
 
     fetchComments();
-  }, []);
+  }, [postId]);
 
   if (loading) {
     return <div className="container loading">Loading comments...</div>;
@@ -51,8 +50,8 @@ const CommentList = () => {
         </div>
       ) : (
         <div className="comments-list">
-          {posts.map((comment) => (
-            <CommentItem key={comment._id} post={comment.post._id} comment={comment} />
+          {comments.map((comment) => (
+            <CommentItem key={comment._id} comment={comment} />
           ))}
         </div>
       )}
