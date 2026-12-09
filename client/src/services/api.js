@@ -69,7 +69,7 @@ export const getPosts = async () => {
 // Get single post by ID
 export const getPostById = async (id) => {
   try {
-    const response = await api.get(`/posts/${id}/comments`);
+    const response = await api.get(`/posts/${id}`);
     return response.data;
   } catch (error) {
     console.error('Error fetching post:', error);
@@ -120,7 +120,7 @@ export const createComment = async (body, id) => {
   }
 };
 // Get comments
-export const getCommentByPostId = async (id) => {
+export const getCommentsByPostId = async (id) => {
   try {
     const response = await api.get(`/posts/${id}/comments`);
     return response.data;
@@ -129,7 +129,7 @@ export const getCommentByPostId = async (id) => {
     throw error;
   }
 };
-// Update a post
+// Update a comment
 export const updateComment = async (id, body) => {
   try {
     const response = await api.put(`/comments/${id}`, { body });
@@ -140,7 +140,7 @@ export const updateComment = async (id, body) => {
   }
 };
 
-// Delete a post
+// Delete a comment
 export const deleteComment = async (id) => {
   try {
     const response = await api.delete(`/comments/${id}`);

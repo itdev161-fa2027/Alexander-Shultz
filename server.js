@@ -273,8 +273,7 @@ app.post(
 
       const newComment = new Comment({
         user: req.user.id,
-        post: req.post.id,
-        title,
+        post: req.params.postId,
         body,
       });
 
@@ -283,7 +282,7 @@ app.post(
       // Populate user data before returning
       await comment.populate('user', 'name');
 
-      res.json(post);
+      res.json(comment);
     } catch (error) {
       console.error(error.message);
       res.status(500).send('Server error');
@@ -293,15 +292,12 @@ app.post(
 //Get a posts comments
 app.get('/api/posts/:postId/comments', async (req, res) => {
     try {
-        const comment = await Comment.findById(req.params.postId).populate('user', 'name');
-        if (!comment) {
-            return res.status(404).json({ msg: 'Comment not found' });
-        }
-        res.json(comment);
+                const comments = await Comment.find({ post: req.params.postId }).populate('user', 'name');
+        res.json(comments);
     } catch (error) {
         console.error(error.message);
         if (error.kind === 'ObjectId') {
-            return res.status(404).json({ msg: 'Comment not found' });
+            return res.status(404).json({ msg: 'Post not found' });
         }
         res.status(500).send('Server error');
     }
@@ -334,7 +330,7 @@ app.put('/api/comments/:id',
     } catch (error) {
         console.error(error.message);
         if (error.kind === 'ObjectId') {
-            return res.status(404).json({ msg: 'Post not found' });
+            return res.status(404).json({ msg: 'Comment not found' });
         }
         res.status(500).send('Server error');
     }
@@ -351,11 +347,11 @@ app.delete('/api/comments/:id', auth, async (req, res) => {
         return res.status(403).json({ msg: 'User not authorized' });
         }
         await Comment.findByIdAndDelete(req.params.id);
-        res.json({ msg: 'Post removed' });
+        res.json({ msg: 'Comment removed' });
     } catch (error) {
         console.error(error.message);
         if (error.kind === 'ObjectId') {
-        return res.status(404).json({ msg: 'Post not found' });
+        return res.status(404).json({ msg: 'Comment not found' });
         }
         res.status(500).send('Server error');
     }
