@@ -1,9 +1,12 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect, useContext } from 'react';
+import {  useNavigate } from 'react-router-dom';
 import CommentItem from '../components/CommentItem';
 import { getCommentsByPostId } from '../services/api';
+import { AuthContext } from '../context/authContext';
 
 const CommentList = ({postId}) => {
+  const { user } = useContext(AuthContext);
+  const navigate = useNavigate();
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -40,9 +43,15 @@ const CommentList = ({postId}) => {
     <div className="container">
       <div className="comment-header">
         <h1>Comments</h1>
-        <Link to="/comments/create" className="create-comment-button">
-            Create New Comment
-        </Link>
+        {user ? (
+          <button onClick={() => navigate(`/posts/${postId}/comments/create`)} className="create-comment">
+            {'\u2190'} Create Comment
+          </button>
+        ): (
+          <p className="auth-message">
+            <Link to="/login">Login</Link> or <Link to="/register">register</Link> to create comments.
+          </p>
+        )}
       </div>
       {comments.length === 0 ? (
         <div className="no-comments">

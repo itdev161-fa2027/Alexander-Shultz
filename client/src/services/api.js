@@ -134,6 +134,7 @@ export const updateComment = async (id, body) => {
   try {
     const response = await api.put(`/comments/${id}`, { body });
     return response.data;
+    navigate(0)
   } catch (error) {
     console.error('Error updating comment:', error);
     throw error;
@@ -145,6 +146,7 @@ export const deleteComment = async (id) => {
   try {
     const response = await api.delete(`/comments/${id}`);
     return response.data;
+    navigate(0)
   } catch (error) {
     console.error('Error deleting comment:', error);
     throw error;

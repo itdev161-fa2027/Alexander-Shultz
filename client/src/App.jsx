@@ -39,7 +39,7 @@ function App() {
               }
             />
             <Route
-              path="/comments/create"
+              path="/posts/:id/comments/create"
               element={
                 <ProtectedRoute>
                   <CreateComment />

@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
 import { createComment } from '../services/api';
 import CommentForm from '../components/CommentForm';
 import './CreateComment.css';
 
-const CreateComment = ({postId}) => {
+const CreateComment = (postId) => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -29,7 +29,7 @@ const CreateComment = ({postId}) => {
   };
 
   const handleCancel = () => {
-    navigate('/');
+    navigate(`/posts/${postId}`);
   };
 
   return (
