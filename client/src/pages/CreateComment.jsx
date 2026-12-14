@@ -4,7 +4,8 @@ import { createComment } from '../services/api';
 import CommentForm from '../components/CommentForm';
 import './CreateComment.css';
 
-const CreateComment = (postId) => {
+const CreateComment = () => {
+  const { id } = useParams();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -14,10 +15,10 @@ const CreateComment = (postId) => {
       setError(null);
       setLoading(true);
 
-      const newComment = await createComment(body, postId);
+      const newComment = await createComment(body, id);
 
       // Navigate to the new comment
-      navigate(`/posts/${postId}`);
+      navigate(`/posts/${id}`);
     } catch (err) {
       const errorMsg =
         err.response?.data?.errors?.[0]?.msg ||
@@ -29,7 +30,7 @@ const CreateComment = (postId) => {
   };
 
   const handleCancel = () => {
-    navigate(`/posts/${postId}`);
+    navigate(`/posts/${id}`);
   };
 
   return (

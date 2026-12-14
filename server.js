@@ -289,10 +289,26 @@ app.post(
     }
   }
 );
+//Get single post
+app.get('/api/comments/:id', async (req, res) => {
+    try {
+        const comment = await Comment.findById(req.params.id).populate('user');
+        if (!comment) {
+            return res.status(404).json({ msg: 'Comment not found' });
+        }
+        res.json(comment);
+    } catch (error) {
+        console.error(error.message);
+        if (error.kind === 'ObjectId') {
+            return res.status(404).json({ msg: 'Comment not found' });
+        }
+        res.status(500).send('Server error');
+    }
+});
 //Get a posts comments
 app.get('/api/posts/:postId/comments', async (req, res) => {
     try {
-                const comments = await Comment.find({ post: req.params.postId }).populate('user', 'name');
+        const comments = await Comment.find({ post: req.params.postId }).populate('user', 'name');
         res.json(comments);
     } catch (error) {
         console.error(error.message);

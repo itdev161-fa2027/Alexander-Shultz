@@ -1,8 +1,9 @@
 import { useState, useEffect, useContext } from 'react';
-import {  useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import CommentItem from '../components/CommentItem';
 import { getCommentsByPostId } from '../services/api';
 import { AuthContext } from '../context/authContext';
+import './CommentList.css';
 
 const CommentList = ({postId}) => {
   const { user } = useContext(AuthContext);
@@ -45,7 +46,7 @@ const CommentList = ({postId}) => {
         <h1>Comments</h1>
         {user ? (
           <button onClick={() => navigate(`/posts/${postId}/comments/create`)} className="create-comment">
-            {'\u2190'} Create Comment
+            {'\u23e9'} Create Comment
           </button>
         ): (
           <p className="auth-message">
