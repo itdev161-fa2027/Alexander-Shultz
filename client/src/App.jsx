@@ -8,7 +8,9 @@ import RegisterPage from './pages/RegisterPage';
 import LoginPage from './pages/LoginPage';
 import CreatePost from './pages/CreatePost';
 import EditPost from './pages/EditPost';
+import CreateComment from './pages/CreateComment';
 import './App.css';
+import EditComment from './pages/EditComment';
 
 function App() {
   return (
@@ -34,6 +36,22 @@ function App() {
               element={
                 <ProtectedRoute>
                   <EditPost />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/posts/:id/comments/create"
+              element={
+                <ProtectedRoute>
+                  <CreateComment />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/comments/:id/edit"
+              element={
+                <ProtectedRoute>
+                  <EditComment />
                 </ProtectedRoute>
               }
             />

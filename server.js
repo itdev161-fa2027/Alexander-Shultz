@@ -8,6 +8,7 @@ import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
 import auth from './middleware/auth.js';
 import cors from 'cors';
+import Comment from './models/Comment.js';
 //
 dotenv.config();
 const app = express();
@@ -250,6 +251,123 @@ app.delete('/api/posts/:id', auth, async (req, res) => {
         console.error(error.message);
         if (error.kind === 'ObjectId') {
         return res.status(404).json({ msg: 'Post not found' });
+        }
+        res.status(500).send('Server error');
+    }
+});
+//Create a comment
+app.post(
+  '/api/posts/:postId/comments',
+  [
+    auth,
+    check('body', 'Body is required').not().isEmpty(),
+  ],
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+    }
+
+    try {
+      const { body } = req.body;
+
+      const newComment = new Comment({
+        user: req.user.id,
+        post: req.params.postId,
+        body,
+      });
+
+      const comment = await newComment.save();
+
+      // Populate user data before returning
+      await comment.populate('user', 'name');
+
+      res.json(comment);
+    } catch (error) {
+      console.error(error.message);
+      res.status(500).send('Server error');
+    }
+  }
+);
+//Get single post
+app.get('/api/comments/:id', async (req, res) => {
+    try {
+        const comment = await Comment.findById(req.params.id).populate('user');
+        if (!comment) {
+            return res.status(404).json({ msg: 'Comment not found' });
+        }
+        res.json(comment);
+    } catch (error) {
+        console.error(error.message);
+        if (error.kind === 'ObjectId') {
+            return res.status(404).json({ msg: 'Comment not found' });
+        }
+        res.status(500).send('Server error');
+    }
+});
+//Get a posts comments
+app.get('/api/posts/:postId/comments', async (req, res) => {
+    try {
+        const comments = await Comment.find({ post: req.params.postId }).populate('user', 'name');
+        res.json(comments);
+    } catch (error) {
+        console.error(error.message);
+        if (error.kind === 'ObjectId') {
+            return res.status(404).json({ msg: 'Post not found' });
+        }
+        res.status(500).send('Server error');
+    }
+});
+//Update comment
+app.put('/api/comments/:id',
+  [
+    auth,
+    check('body', 'Body is required').not().isEmpty(),
+  ],
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+        return res.status(400).json({ errors: errors.array() });
+    }
+
+    try {
+        const { body } = req.body;
+        const comment = await Comment.findById(req.params.id);
+        if (!comment) {
+            return res.status(404).json({ msg: 'Comment not found' });
+        }
+        if (comment.user.toString() !== req.user.id) {
+            return res.status(403).json({ msg: 'User not authorized' });
+        }
+        comment.body = body;
+        await comment.save();
+        await comment.populate('user', 'name');
+        res.json(comment);
+    } catch (error) {
+        console.error(error.message);
+        if (error.kind === 'ObjectId') {
+            return res.status(404).json({ msg: 'Comment not found' });
+        }
+        res.status(500).send('Server error');
+    }
+  }
+);
+//Delete Comment
+app.delete('/api/comments/:id', auth, async (req, res) => {
+    try {
+        const comment = await Comment.findById(req.params.id);
+        if (!comment) {
+            return res.status(404).json({ msg: 'Comment not found' });
+        }
+        if (comment.user.toString() !== req.user.id) {
+        return res.status(403).json({ msg: 'User not authorized' });
+        }
+        await Comment.findByIdAndDelete(req.params.id);
+        res.json({ msg: 'Comment removed' });
+    } catch (error) {
+        console.error(error.message);
+        if (error.kind === 'ObjectId') {
+        return res.status(404).json({ msg: 'Comment not found' });
         }
         res.status(500).send('Server error');
     }

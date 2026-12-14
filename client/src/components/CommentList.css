@@ -1,0 +1,71 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.comment-header h1 {
+  color: #282c34;
+  margin: 0;
+}
+
+.create-comment-button {
+  padding: 0.75rem 1.5rem;
+  background-color: #61dafb;
+  color: #282c34;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.create-comment-button:hover {
+  background-color: #21a1c4;
+}
+
+.auth-message {
+     color: #666;
+   font-size: 1rem;
+   margin: 0;
+ }
+
+ .auth-message a {
+   color: #61dafb;
+   text-decoration: none;
+   font-weight: 600;
+ }
+
+ .auth-message a:hover {
+   text-decoration: underline;
+ }
+
+
+.loading,
+.error {
+  text-align: center;
+  font-size: 1.2rem;
+  margin-top: 3rem;
+}
+
+.error {
+  color: #d32f2f;
+}
+
+.no-comments {
+  text-align: center;
+  margin-top: 3rem;
+  color: #666;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+}

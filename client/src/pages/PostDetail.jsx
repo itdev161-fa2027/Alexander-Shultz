@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getPostById, deletePost } from '../services/api';
 import { AuthContext } from '../context/authContext';
+import CommentList from '../components/CommentList';
 import './PostDetail.css';
 
 const PostDetail = () => {
@@ -114,6 +115,9 @@ const PostDetail = () => {
           </div>
         )}
       </article>
+      <div className="comment-list">
+        <CommentList postId={id} />
+      </div>
     </div>
   );
 };
